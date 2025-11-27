@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Runtime & Complexity Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <h1>Runtime & Complexity Lab</h1>
+      </div>
+      <div class="pill-row">
+        <button class="button secondary" id="themeToggle">라이트/다크</button>
+        <button class="button ghost" id="sampleBtn">예제 코드 로드</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="card">
+        <div class="section-title">
+          <div>
+            <h3>코드 입력</h3>
+            <p class="muted">언어 선택 후 붙여넣기 또는 업로드</p>
+          </div>
+          <span class="badge">입력 → 컴파일/실행 → 측정</span>
+        </div>
+        <div class="input-row">
+          <label style="flex:1">
+            <span class="muted">언어</span>
+            <select id="language">
+              <option value="python">Python</option>
+              <option value="java">Java</option>
+            </select>
+          </label>
+          <label style="width:140px">
+            <span class="muted">입력 크기</span>
+            <input id="sampleSize" type="number" min="10" max="1000000" step="10" value="1000">
+          </label>
+          <label style="width:120px">
+            <span class="muted">실측 반복 횟수</span>
+            <input id="repeatCount" type="number" min="1" max="20" step="1" value="3">
+          </label>
+          <label style="width:120px">
+            <span class="muted">워밍업 횟수</span>
+            <input id="warmupCount" type="number" min="0" max="10" step="1" value="1">
+          </label>
+          <label style="width:140px">
+            <span class="muted">타임아웃 (초)</span>
+            <input id="timeoutSec" type="number" min="1" max="30" step="1" value="10">
+          </label>
+          <label style="width:150px">
+            <span class="muted">Java 최대 힙 (MB)</span>
+            <input id="javaHeapMb" type="number" min="64" max="2048" step="64" value="256">
+          </label>
+        </div>
+        <textarea id="code" placeholder="# 여기 코드 붙여넣기
+def two_sum(nums, target):
+    lookup = {}
+    for i, n in enumerate(nums):
+        if target - n in lookup:
+            return [lookup[target - n], i]
+        lookup[n] = i
+    return []"></textarea>
+        <div class="controls">
+          <div class="pill-row">
+            <button class="button" id="runBtn">실행·분석</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="stack">
+        <div class="card">
+          <div class="section-title">
+            <h3>실행 메트릭</h3>
+            <span class="flag">실제 실행 측정</span>
+          </div>
+          <div class="metrics-grid" id="metricGrid">
+            <div class="metric">
+              <label>벽시계 실행시간</label>
+              <strong id="runtime">-</strong>
+            </div>
+            <div class="metric">
+              <label>피크 메모리</label>
+              <strong id="memory">-</strong>
+            </div>
+            <div class="metric">
+              <label>프로세스 상태</label>
+              <strong id="status">-</strong>
+            </div>
+            <div class="metric">
+              <label>샌드박스</label>
+              <strong>격리됨</strong>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="muted">지금은 프론트 시뮬레이션입니다. 실제 측정은 백엔드 러너(컨테이너) 연동 후 노이즈 보정 필요.</div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">
+            <h3>하이브리드 복잡도 추정</h3>
+            <span class="badge">정적 + 소량 실측</span>
+          </div>
+          <div class="grid">
+            <div>
+              <p class="muted">정적(논리) 추정</p>
+              <strong id="staticTime">-</strong> 시간, <strong id="staticSpace">-</strong> 공간
+              <p class="muted" id="staticReason">코드 패턴 기반 추론</p>
+            </div>
+            <div>
+              <p class="muted">소량 실측 피팅</p>
+              <strong id="empiricalTime">-</strong> 시간 곡선, <strong id="empiricalSpace">-</strong> 공간
+              <p class="muted">입력 크기별 벤치마크를 n, n log n, n² 등 후보에 피팅</p>
+            </div>
+          </div>
+          <div class="chart">
+            <svg id="chart" width="100%" height="140" viewBox="0 0 100 60"></svg>
+          </div>
+          <table class="table" id="table">
+            <thead>
+              <tr>
+                <th>입력 크기 (n)</th>
+                <th>실측 시간 (ms)</th>
+                <th>추정 메모리 (MB)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="section-title">
+            <h3>로그 / 출력</h3>
+            <span class="badge">stdout / stderr</span>
+          </div>
+          <pre id="logOutput" class="log"></pre>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

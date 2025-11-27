@@ -1,0 +1,4 @@
+.venv
+csv_example.txt
+__pycahce__
+__pycache__/server.cpython-314.pyc
